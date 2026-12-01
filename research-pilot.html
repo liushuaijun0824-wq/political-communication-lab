@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="paper" data-buttons="block" data-motion>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Research Pilot — AI-mediated political communication</title>
+  <title>Field Notes 02 / Research Pilot</title>
   <meta name="description" content="A real-data, small-sample listing-level content-analysis pilot in AI-mediated political communication.">
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
@@ -13,11 +13,11 @@
   <meta property="og:image" content="share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#f5f5f7">
+  <meta name="theme-color" content="#f1ede3">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/system.css">
   <link rel="stylesheet" href="assets/ui/cards.css">
   <link rel="stylesheet" href="assets/motion/motion.css">
@@ -28,17 +28,20 @@
   <link rel="stylesheet" href="research-pilot.css">
   <style>
     :root {
-      --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #111111; --p-muted: #6b6b6b;
-      --p-accent: #1a4be0; --p-accent-ink: #ffffff; --p-action: #1a4be0; --p-action-ink: #ffffff;
-      --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
-      --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
-      --font-display: "Geist", system-ui, sans-serif;
-      --font-text: "Geist", system-ui, sans-serif;
-      --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --p-bg: #f1ede3; --p-surface: #e3dccd; --p-ink: #20201d; --p-muted: #3e3b34;
+      --p-accent: #695d3f; --p-accent-ink: #ffffff; --p-action: #4f4530; --p-action-ink: #ffffff;
+      --p-inv-bg: #171614; --p-inv-surface: #26241f; --p-inv-ink: #f1ede3; --p-inv-muted: #d6d2c7;
+      --p-inv-accent: #d2b99a; --p-inv-accent-ink: #171614; --p-inv-action: #f1ede3; --p-inv-action-ink: #171614;
+      --pencil: #9d4e3d;
+      --ground-bg: #e3dccd; --ground-surface: #f1ede3; --ground-ink: #20201d;
+      --ground-muted: #3e3b34; --ground-accent: #695d3f;
+      --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-text: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
       --display-weight: 500;
-      --display-tracking: -0.035em;
-      --display-tracking-xl: -0.045em;
-      --ly-scale: 0.97;
+      --display-tracking: -0.018em;
+      --display-tracking-xl: -0.028em;
+      --ly-scale: 0.94;
     }
   </style>
   <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -51,7 +54,7 @@
   <header class="nav nav--centre">
     <div class="wrap nav__bar">
       <a class="skip-link" href="#top">Skip to content</a>
-      <a class="nav__logo" href="index.html">Research Workbench</a>
+      <a class="nav__logo" href="index.html">Field Notes<span class="nav__logo-mark" aria-hidden="true">02</span></a>
       <nav class="nav__links" aria-label="Main">
         <div class="nav__item"><a class="nav__link" href="#overview">Overview</a></div>
         <div class="nav__item"><a class="nav__link" href="#design">Design</a></div>
@@ -69,7 +72,7 @@
       <div class="wrap">
         <div class="hero-text grid hero__grid">
           <div class="hero__text span-5">
-            <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Real public data · n=30 · Listings</p>
+            <p class="hero__kicker"><span class="hero__kicker-rule" aria-hidden="true"></span>Real public data / n = 30 / listings</p>
             <h1 id="pilot-h">A research pilot that shows its work.</h1>
             <p class="hero__lead">A small, real-data content-analysis pilot in AI-mediated political communication. Built to demonstrate research design, coding discipline, and clear inferential boundaries.</p>
             <div class="btn-row">
@@ -154,9 +157,9 @@
           <div class="span-6">
             <div class="pilot-table" role="table" aria-label="Main pilot results">
               <div class="pilot-table__head" role="row"><span>Hypothesis</span><span>Estimate</span><span>Exact test</span><span>Interval</span></div>
-              <div role="row"><span>H1 · accountability cue</span><strong>AI 0.400 vs comparison 0.250 · RD 0.150</strong><strong>Fisher p = 0.431</strong><span>[-0.15, 0.55]</span></div>
-              <div role="row"><span>H2 · named actor</span><strong>AI 1.000 vs comparison 0.900 · RD 0.100</strong><strong>Fisher p = 0.540</strong><span>[0, 0.25]</span></div>
-              <div role="row"><span>Exploratory · uncertainty</span><strong>AI 0.800 vs comparison 0.200 · RD 0.600</strong><strong>Fisher p = 0.004</strong><span>[0.25, 0.90]</span></div>
+              <div role="row"><span>H1 / accountability cue</span><strong>AI 0.400 vs comparison 0.250 / RD 0.150</strong><strong>Fisher p = 0.431</strong><span>[-0.15, 0.55]</span></div>
+              <div role="row"><span>H2 / named actor</span><strong>AI 1.000 vs comparison 0.900 / RD 0.100</strong><strong>Fisher p = 0.540</strong><span>[0, 0.25]</span></div>
+              <div role="row"><span>Exploratory / uncertainty</span><strong>AI 0.800 vs comparison 0.200 / RD 0.600</strong><strong>Fisher p = 0.004</strong><span>[0.25, 0.90]</span></div>
             </div>
             <p class="pilot-note">H1 and H2 do not clear conventional significance thresholds. The exploratory uncertainty result is descriptive and should be treated as hypothesis-generating.</p>
           </div>
@@ -176,7 +179,7 @@
       <div class="wrap question-wrap">
         <p class="t-label">Audit discipline</p>
         <h2 class="mo-wh__text" id="audit-h">The pilot favors a small claim. <strong>Every statement keeps a visible trail.</strong></h2>
-        <p class="question-meta-line">Pre-registration · evidence spans · checksums · runtime metadata · explicit scope</p>
+        <p class="question-meta-line">Pre-registration. Evidence spans. Checksums. Runtime metadata. Explicit scope.</p>
       </div>
     </section>
 
@@ -219,13 +222,14 @@
       </div>
       <div class="closing__links">
         <div class="grid">
-          <div class="span-4 stack-4"><a class="nav__logo" href="index.html">AI × Political Communication</a><p class="footer__lede">A browser-based methods workbench and a real-data research pilot.</p></div>
+          <div class="span-4 stack-4"><a class="nav__logo footer__brand" href="index.html">Field Notes<span class="nav__logo-mark" aria-hidden="true">02</span></a><p class="footer__lede">A browser-based methods workbench and a real-data research pilot.</p></div>
           <div class="span-2 footer__col"><h3>Study</h3><ul><li>Overview</li><li>Design</li><li>Results</li></ul></div>
           <div class="span-2 footer__col"><h3>Audit</h3><ul><li>Pre-registration</li><li>Codebook</li><li>Limitations</li></ul></div>
           <div class="span-2 footer__col"><h3>Scope</h3><ul><li>No audience claims</li><li>No causal claims</li><li>Public listings only</li></ul></div>
           <div class="span-2 footer__col"><h3>Source</h3><ul><li>Static HTML</li><li>NPR public pages</li><li>GitHub Pages ready</li></ul></div>
         </div>
         <div class="footer__legal"><span>© 2026 Research Workbench</span><span>Built for transparent quantitative research.</span></div>
+        <p class="authorship-note">由Shuaijun Liu与Agent 共同设计，为本人原创意申请博士材料之一，禁止商用，免费使用</p>
       </div>
     </div>
   </footer>

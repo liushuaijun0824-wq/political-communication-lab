@@ -1,23 +1,23 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="paper" data-buttons="block" data-motion>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Research Workbench — AI-mediated political communication</title>
+  <title>Field Notes 01 / AI-mediated political communication</title>
   <meta name="description" content="A local browser workbench for transparent quantitative research in political communication.">
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Research Workbench">
+  <meta property="og:title" content="Field Notes 01 / Political communication methods">
   <meta property="og:description" content="Run quantitative checks and inspect coding decisions in one local browser workspace.">
   <meta property="og:image" content="share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#f5f5f7">
+  <meta name="theme-color" content="#f1ede3">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/system.css">
   <link rel="stylesheet" href="assets/ui/cards.css">
   <link rel="stylesheet" href="assets/motion/motion.css">
@@ -28,17 +28,21 @@
   <link rel="stylesheet" href="styles.css">
   <style>
     :root {
-      --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #111111; --p-muted: #6b6b6b;
-      --p-accent: #1a4be0; --p-accent-ink: #ffffff; --p-action: #1a4be0; --p-action-ink: #ffffff;
-      --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
-      --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
-      --font-display: "Geist", system-ui, sans-serif;
-      --font-text: "Geist", system-ui, sans-serif;
-      --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      /* A working paper: rag paper, soot ink, olive-brown rules, and one pencil red. */
+      --p-bg: #f1ede3; --p-surface: #e3dccd; --p-ink: #20201d; --p-muted: #48463f;
+      --p-accent: #695d3f; --p-accent-ink: #ffffff; --p-action: #4f4530; --p-action-ink: #ffffff;
+      --p-inv-bg: #171614; --p-inv-surface: #26241f; --p-inv-ink: #f1ede3; --p-inv-muted: #d6d2c7;
+      --p-inv-accent: #d2b99a; --p-inv-accent-ink: #171614; --p-inv-action: #f1ede3; --p-inv-action-ink: #171614;
+      --pencil: #9d4e3d;
+      --ground-bg: #e3dccd; --ground-surface: #f1ede3; --ground-ink: #20201d;
+      --ground-muted: #48463f; --ground-accent: #695d3f;
+      --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-text: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
       --display-weight: 500;
-      --display-tracking: -0.035em;
-      --display-tracking-xl: -0.045em;
-      --ly-scale: 0.97;
+      --display-tracking: -0.018em;
+      --display-tracking-xl: -0.028em;
+      --ly-scale: 0.94;
     }
   </style>
   <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -52,7 +56,7 @@
   <header class="nav nav--centre">
     <div class="wrap nav__bar">
       <a class="skip-link" href="#top">Skip to content</a>
-      <a class="nav__logo" href="#top">AI Politics</a>
+      <a class="nav__logo" href="#top">Field Notes<span class="nav__logo-mark" aria-hidden="true">01</span></a>
       <nav class="nav__links" aria-label="Main">
         <div class="nav__item"><a class="nav__link" href="#workbench">Workbench</a></div>
         <div class="nav__item"><a class="nav__link" href="#evidence">Evidence</a></div>
@@ -75,22 +79,23 @@
       <div class="wrap">
         <div class="hero-text grid hero__grid">
           <div class="hero__text span-5">
-      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Local analysis · 13 modules · No data uploads</p>
-          <h1 id="hero-h">Research that shows its work</h1>
+      <p class="hero__kicker"><span class="hero__kicker-rule" aria-hidden="true"></span>A working paper, with the calculations left in</p>
+          <h1 id="hero-h">Research software for political communication</h1>
           <p class="hero__lead">A browser workbench for political communication research. Load a CSV, run a transparent test, and keep the method beside the result.</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="#workbench">Open the research workbench</a>
+            <a class="btn btn--primary" href="#workbench">Open workbench</a>
             <a class="btn btn--secondary" href="#method">See how it works</a>
           </div>
           </div>
           <div class="hero__media span-6 start-7 research-preview" role="img" aria-label="Research workbench preview showing a coding audit table">
+            <p class="hero__folio">Working file 01<br>November 2026</p>
             <div class="hero-window">
               <div class="hero-window__side">
                 <span>Research workspace</span>
                 <span>Data</span><span>Describe</span><span>Reliability</span><span class="is-active">Coding audit</span><span>Compare</span>
               </div>
               <div class="hero-window__main">
-                <div class="hero-window__head"><div><small>CODING AUDIT</small><strong>AI proposal vs. human decision</strong></div><span>Review</span></div>
+                <div class="hero-window__head"><div><small>Coding audit</small><strong>AI proposal vs. human decision</strong></div><span>Review</span></div>
                 <div class="hero-window__stats" data-edge-free><div><small>Records</small><strong>36</strong></div><div><small>Reviewed field</small><strong>Trace</strong></div><div><small>Server calls</small><strong>0</strong></div></div>
                 <div class="hero-window__table">
                   <div class="head" data-edge-free><span>ID</span><span>AI proposal</span><span>Human final</span></div>
@@ -105,33 +110,34 @@
       </div>
     </section>
 
-    <section class="section bg-halo" id="evidence" aria-labelledby="evidence-h">
+    <section class="section bg-liquid evidence-section" id="evidence" aria-labelledby="evidence-h" data-no-pause="true">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="evidence-h">Pilot evidence</h2>
+          <h2 id="evidence-h">The pilot research evidence sheets</h2>
           <p>Thirty public NPR listings, fetched and coded in November 2026, tested two preregistered hypotheses and one exploratory cue. The nulls stay visible beside the finding.</p>
         </div>
-        <div class="grid evidence-grid">
-          <div class="span-6 evidence-panel">
-            <div class="evidence-head"><span>PREREGISTERED</span><span>n = 30</span></div>
+        <div class="grid evidence-grid" data-ly-steps="520" data-ly-hold="1500" data-visual="evidence-sheets">
+          <div class="span-6 evidence-panel" role="img" aria-label="Three preregistered and exploratory comparison sheets with a pencil annotation">
+            <div class="evidence-head"><span>Preregistered comparisons</span><span>n = 30</span></div>
             <div class="evidence-row">
-              <div><small>H1 · accountability language</small><strong>40% vs 25%</strong></div>
+              <div><small>H1 / accountability language</small><strong>40% vs 25%</strong></div>
               <p>Explicit-AI listings show a 15-point descriptive difference.</p>
-              <i>Null · p = .431</i>
+              <i>Null / p = .431</i>
             </div>
             <div class="evidence-row">
-              <div><small>H2 · named actor</small><strong>100% vs 90%</strong></div>
+              <div><small>H2 / named actor</small><strong>100% vs 90%</strong></div>
               <p>Both groups almost always name an actor or institution.</p>
-              <i>Null · p = .540</i>
+              <i>Null / p = .540</i>
             </div>
             <div class="evidence-row">
-              <div><small>Exploratory · uncertainty language</small><strong>80% vs 20%</strong></div>
+              <div><small>Exploratory / uncertainty language</small><strong>80% vs 20%</strong></div>
               <p>A large difference appears, but this cue was not preregistered.</p>
-              <i>Exploratory · p = .004</i>
+              <i>Exploratory / p = .004</i>
             </div>
+            <p class="margin-note"><span>Keep the label.</span> One interesting cue is not a theory confirmed.</p>
           </div>
-          <div class="span-6 start-7 evidence-audit">
-            <div class="evidence-head"><span>AUDIT TRAIL</span><span>Human final codes</span></div>
+          <div class="span-6 start-7 evidence-audit" data-step role="img" aria-label="An audit trail showing sample size, a second pass, and comparison bars">
+            <div class="evidence-head"><span>Audit trail</span><span>Human final codes</span></div>
             <div class="evidence-metric">
               <small>Listings in the sample</small>
               <strong><span data-m-count="30">0</span></strong>
@@ -140,7 +146,7 @@
             <div class="evidence-metric">
               <small>Second-pass subsample</small>
               <strong><span data-m-count="6">0</span></strong>
-              <em>Intracoder check · 100% agreement</em>
+              <em>Intracoder check / 100% agreement</em>
             </div>
             <div class="evidence-bars" role="img" aria-label="Comparison bars showing 40 percent for explicit AI listings and 25 percent for comparison listings">
               <div><span>Explicit AI</span><b style="--bar: 40%"></b><small>40%</small></div>
@@ -159,7 +165,7 @@
     <section class="section" id="workbench" style="--h: 2" aria-labelledby="workbench-h">
       <div class="wrap workbench-wrap">
         <div class="section-head app-head">
-          <h2 id="workbench-h">Workbench</h2>
+          <h2 id="workbench-h">The Field Notes analysis workbench</h2>
           <p>Load a CSV, choose an analysis, and read the sample size and method beside every result. The file stays in this browser tab.</p>
         </div>
         <div class="rw-app ui ui-mock" id="research-app" data-visual="workbench" aria-label="Interactive political communication research workbench">
@@ -211,7 +217,7 @@
               <section class="rw-panel" id="panel-data-quality" role="tabpanel" aria-labelledby="tab-data-quality" hidden>
                 <div class="rw-panel-head">
                   <div><span class="rw-kicker">AUDIT</span><h3>Data quality audit</h3></div>
-                  <span class="rw-tag">Duplicates · outliers · constants</span>
+                  <span class="rw-tag">Duplicates / outliers / constants</span>
                 </div>
                 <p class="rw-help">This audit inspects duplicate rows, repeated unit IDs, constant columns, missingness, and IQR outliers before any inferential test.</p>
                 <form class="rw-form rw-form--inline" data-analysis="datahealth">
@@ -408,7 +414,7 @@
     <section class="section" id="extract" aria-labelledby="extract-h">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="extract-h">From link to dataset</h2>
+          <h2 id="extract-h">The public-page research extract module</h2>
           <p>The URL extract module turns a public page into a structured record. It runs in the browser, keeps the source link, and exports a CSV row you can inspect with the analysis tabs.</p>
         </div>
         <div class="grid extract-grid">
@@ -422,7 +428,7 @@
             <a class="link" href="#workbench">Open the URL extract tab</a>
           </div>
           <div class="span-6 start-7 extract-flow" role="img" aria-label="Three steps from a public URL to extracted text to a CSV record">
-            <div class="extract-flow__head"><span>EXTRACT PIPELINE</span><span>No login bypass</span></div>
+            <div class="extract-flow__head"><span>Extract pipeline</span><span>No login bypass</span></div>
             <ol class="process-list">
               <li><span class="process-number">01</span><div><strong>Enter a public URL</strong><span>The tool checks the site and keeps the full source link.</span></div><i>Input</i></li>
               <li><span class="process-number">02</span><div><strong>Extract the readable page</strong><span>Navigation, forms and scripts are removed before parsing.</span></div><i>Text</i></li>
@@ -435,16 +441,16 @@
 
     <section class="section statement" id="question" data-moment="word-highlight" aria-labelledby="question-h">
       <div class="wrap question-wrap">
-        <p class="t-label">Research frame</p>
-        <h2 class="mo-wh__text" id="question-h">A message can be AI-mediated without being false. <strong>Attribution stays visible</strong> when production disclosure and human accountability enter the audience judgment.</h2>
-        <p class="question-meta-line">Construct: speaker traceability · Unit: political message · Outcomes: credibility, trust, legitimacy</p>
+        <p class="t-label research-frame-label">Research frame</p>
+        <h2 class="mo-wh__text" id="question-h">AI does not make a message less true. <br><strong>Attribution remains visible.</strong> Production disclosure and human accountability shape audience judgments.</h2>
+        <p class="question-meta-line">Construct: speaker traceability. Unit: political message. Outcomes: credibility, trust, legitimacy.</p>
       </div>
     </section>
 
     <section class="section" id="method" aria-labelledby="method-h">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="method-h">Research method</h2>
+          <h2 id="method-h">The five-step research method</h2>
           <p>Data preparation, analysis choices, statistical tests, and exports stay in a sequence a reviewer can follow.</p>
         </div>
         <div class="grid grid--top method-grid">
@@ -458,7 +464,7 @@
             <a class="link" href="#workbench">Test the workflow in the workbench</a>
           </div>
           <div class="span-6 start-7 method-board" role="img" aria-label="A five-step analysis workflow from construct definition through export">
-            <div class="method-board__head"><span>REVIEWABLE PIPELINE</span><span>Method visible at every step</span></div>
+            <div class="method-board__head"><span>Reviewable pipeline</span><span>Method visible at every step</span></div>
             <ol class="process-list">
               <li><span class="process-number">01</span><div><strong>Define the construct</strong><span>Variable names and coding rules come before data entry.</span></div><i>Rule</i></li>
               <li><span class="process-number">02</span><div><strong>Load the observations</strong><span>Keep the source file and row identifiers attached.</span></div><i>Source</i></li>
@@ -471,10 +477,10 @@
       </div>
     </section>
 
-    <section class="section" id="simulator" aria-labelledby="simulator-h">
+    <section class="section" id="simulator" aria-labelledby="simulator-h" role="img" aria-label="An interactive construct demonstration with two design levers">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="simulator-h">Speaker instability, step by step</h2>
+          <h2 id="simulator-h">The speaker instability research simulator</h2>
           <p>This is a construct demonstration, not an experiment. Move the two design levers and read how attribution clarity and production disclosure change together in the model.</p>
         </div>
         <div class="grid simulator-grid">
@@ -486,19 +492,19 @@
             </ul>
             <p class="simulator-note">The output uses a fixed illustrative scale. It does not estimate audience effects.</p>
           </div>
-          <div class="span-6 start-7 simulator-board" data-ly-hold="1400" data-ly-steps="600">
-            <div class="simulator-head"><span>CONSTRUCT DEMO</span><span>No respondent data</span></div>
-            <div class="simulator-inputs" data-step>
+          <div class="span-6 start-7 simulator-board" data-ly-hold="1400" data-ly-steps="600" data-visual="construct-simulator" role="img" aria-label="A construct simulator with attribution and disclosure sliders and three live output readings">
+            <div class="simulator-head"><span>Construct demonstration</span><span>No respondent data</span></div>
+            <div class="simulator-inputs" data-step data-step-at="0">
               <label for="simAttribution">Attribution clarity</label>
               <input id="simAttribution" type="range" min="0" max="100" value="45" aria-describedby="simAttributionValue">
               <output id="simAttributionValue">45</output>
             </div>
-            <div class="simulator-inputs" data-step>
+            <div class="simulator-inputs" data-step data-step-at="1">
               <label for="simDisclosure">Production disclosure</label>
               <input id="simDisclosure" type="range" min="0" max="100" value="60" aria-describedby="simDisclosureValue">
               <output id="simDisclosureValue">60</output>
             </div>
-            <div class="simulator-output" data-step>
+            <div class="simulator-output" data-step data-step-at="2">
               <div><small>Attribution certainty</small><strong id="simCertainty">0</strong></div>
               <div><small>Production transparency</small><strong id="simTransparency">0</strong></div>
               <div><small>Instability alert</small><strong id="simAlert">Review</strong></div>
@@ -509,24 +515,24 @@
       </div>
     </section>
 
-    <section class="section bg-ruled" id="boundaries" aria-labelledby="boundaries-h">
+    <section class="section" id="boundaries" aria-labelledby="boundaries-h">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="boundaries-h">Research boundaries</h2>
+          <h2 id="boundaries-h">The workbench's stated research boundaries</h2>
           <p>Statistics can summarize a dataset. They cannot choose the construct, repair a weak design, or turn an assumption into evidence.</p>
         </div>
         <div class="grid boundary-grid">
           <div class="span-6">
             <div class="scope-list">
-              <div><span>Data handling</span><p>The CSV stays in the browser. Reloading the page clears the session.</p><b>Local</b></div>
-              <div><span>Inference</span><p>Tests report assumptions and sample size. They do not certify a causal claim.</p><b>Limited</b></div>
-              <div><span>Coding</span><p>The tool compares labels. It does not know which label is substantively correct.</p><b>Human</b></div>
-              <div><span>Missing data</span><p>Each analysis uses complete cases for its selected variables and reports the resulting n.</p><b>Visible</b></div>
+              <div><span>Data handling</span><p>The CSV stays in the browser. Reloading the page clears the session.</p></div>
+              <div><span>Inference</span><p>Tests report assumptions and sample size. They do not certify a causal claim.</p></div>
+              <div><span>Coding</span><p>The tool compares labels. It does not know which label is substantively correct.</p></div>
+              <div><span>Missing data</span><p>Each analysis uses complete cases for its selected variables and reports the resulting n.</p></div>
             </div>
           </div>
           <div class="span-6 start-7">
             <div class="session-card" role="img" aria-label="A local session log listing data, method, and export status">
-              <div class="session-card__head"><span>SESSION LOG</span><span class="session-dot">LOCAL</span></div>
+              <div class="session-card__head"><span>Session log</span><span class="session-dot">Local</span></div>
               <div class="session-line"><span>File</span><strong>your-data.csv</strong><i>Not uploaded</i></div>
               <div class="session-line"><span>Rows analyzed</span><strong>Per test</strong><i>Missing excluded</i></div>
               <div class="session-line"><span>Method</span><strong>Shown</strong><i>Reusable</i></div>
@@ -539,23 +545,23 @@
       </div>
     </section>
 
-    <section class="section" id="questions" aria-labelledby="questions-h">
+    <section class="section" id="questions" aria-labelledby="questions-h" data-screen="free">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="questions-h">Questions</h2>
+          <h2 id="questions-h">Three research questions about the workbench</h2>
           <p>The workbench is intentionally narrow. These are the boundaries that matter most when a result starts to look persuasive.</p>
         </div>
         <div class="grid grid--top page-grid">
           <div class="span-6">
             <div class="faq" data-edge-free>
-              <div class="faq__item"><h3>Data privacy in the browser</h3><p>CSV parsing and every calculation run in this tab. There is no upload, server database, or analytics call.</p></div>
-              <div class="faq__item"><h3>Research coding decisions</h3><p>The tool compares model labels with reviewed labels and reports agreement. It does not decide which code is substantively correct.</p></div>
-              <div class="faq__item"><h3>Sample size in every test</h3><p>Complete-case exclusion can change the analyzed sample. Reporting n keeps that change visible.</p></div>
+              <div class="faq__item"><h3>Where is the research data kept?</h3><p>CSV parsing and every calculation run in this tab. There is no upload, server database, or analytics call.</p></div>
+              <div class="faq__item"><h3>Who makes each research coding decision?</h3><p>The tool compares model labels with reviewed labels and reports agreement. It does not decide which code is substantively correct.</p></div>
+        <div class="faq__item"><h3>How is each research sample size reported?</h3><p>Complete-case exclusion can change the analyzed sample. Reporting n keeps that change visible.</p></div>
             </div>
-            <a class="btn btn--primary question-action" href="#workbench">Open the research workbench</a>
+            <a class="btn btn--primary question-action" href="#workbench">Open workbench</a>
           </div>
           <div class="span-6 question-visual question-visual--mobile" role="img" aria-label="A result packet showing the analysis method, sample, and export status">
-            <div class="packet-head"><span>RESULT PACKET</span><span>METHOD ATTACHED</span></div>
+            <div class="packet-head"><span>Result packet</span><span>Method attached</span></div>
             <div class="packet-row"><span>Analysis</span><strong>OLS regression</strong><i>Coefficients</i></div>
             <div class="packet-row"><span>Data</span><strong>Complete cases</strong><i>n reported</i></div>
             <div class="packet-row"><span>Review</span><strong>Assumptions</strong><i>Warnings visible</i></div>
@@ -563,7 +569,7 @@
             <div class="packet-foot"><span></span><p>The browser remains the system of record for the session.</p></div>
           </div>
           <div class="span-6 start-7 question-visual" role="img" aria-label="A result packet showing the analysis method, sample, and export status">
-            <div class="packet-head"><span>RESULT PACKET</span><span>METHOD ATTACHED</span></div>
+            <div class="packet-head"><span>Result packet</span><span>Method attached</span></div>
             <div class="packet-row"><span>Analysis</span><strong>OLS regression</strong><i>Coefficients</i></div>
             <div class="packet-row"><span>Data</span><strong>Complete cases</strong><i>n reported</i></div>
             <div class="packet-row"><span>Review</span><strong>Assumptions</strong><i>Warnings visible</i></div>
@@ -579,15 +585,15 @@
     <div class="wrap">
       <div class="closing__cta close--word">
         <div class="section-head--split">
-          <div><h2 id="close-h">Research workbench</h2><p class="t-lead">Choose a CSV, run one analysis, and inspect the method before the conclusion.</p></div>
-          <a class="btn btn--primary" href="#workbench">Open the research workbench</a>
+          <div><h2 id="close-h">Leave the method attached to the result.</h2><p class="t-lead">Choose a CSV, run one analysis, and inspect the method before the conclusion.</p></div>
+          <a class="btn btn--primary" href="#workbench">Open workbench</a>
         </div>
         <p class="close__word" aria-hidden="true">Methods</p>
       </div>
       <div class="closing__links">
         <div class="grid">
           <div class="span-4 stack-4">
-            <a class="nav__logo" href="#top">AI × Political Communication</a>
+            <a class="nav__logo footer__brand" href="#top">Field Notes<span class="nav__logo-mark" aria-hidden="true">01</span></a>
             <p class="footer__lede">A browser-based methods workbench for political communication research.</p>
           </div>
           <div class="span-2 footer__col"><h3>Workbench</h3><ul><li><a href="#workbench">Descriptive statistics</a></li><li><a href="#workbench">Reliability</a></li><li><a href="#workbench">Regression</a></li></ul></div>
@@ -599,6 +605,7 @@
           <span>© 2026 Research Workbench</span>
           <span>Built for transparent quantitative research.</span>
         </div>
+        <p class="authorship-note">由Shuaijun Liu与Agent 共同设计，为本人原创意申请博士材料之一，禁止商用，免费使用</p>
       </div>
     </div>
   </footer>
@@ -609,6 +616,7 @@
 
   <script type="module" src="assets/system.js"></script>
   <script type="module" src="assets/motion/motion.js"></script>
+  <script type="module" src="assets/moments/moments.js"></script>
   <script type="module" src="assets/layout/layout.js"></script>
   <script type="module" src="app.js"></script>
 </body>

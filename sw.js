@@ -1,4 +1,4 @@
-const CACHE_NAME = "research-workbench-v7";
+const CACHE_NAME = "research-workbench-v9";
 const APP_SHELL = [
   "./",
   "./index.html",
